@@ -5,6 +5,17 @@ QTranslate 6.x 翻译服务修复包 —— 修复 **Google / 百度 / 有道** 
 > QTranslate 作者已停止维护，官方 Services 里的接口早已失效。本仓库提供可直接替换的 `Service.js`，
 > 以及一份完整的修复说明（含每个接口为何失效、如何重新实现）。
 
+## 当前状态（2026-12-07 实测）
+
+| 渠道 | 状态 | 说明 |
+|---|---|---|
+| Google | ✅ 可用 | 需要能访问 Google（WinHTTP 走代理，见 [第四节](#1-google-翻译)） |
+| youdao | ✅ 可用 | 默认 `YD_MODE="auto"`，中英走移动端返回真实译文 |
+| 百度 | ⚠️ 需自备密钥 | 接口本身可用，但必须在 `Services\Baidu\Service.js` 顶部填 APPID / 密钥 |
+
+> 实测记录（`hello world`）：Google → `你好世界`，youdao（mobile 通道）→ `你好世界`；
+> 中译英 `今天天气不错，我们去公园散步吧。` → `The weather is nice today. Let's go for a walk in the park.`
+
 ---
 
 ## 目录
@@ -242,6 +253,10 @@ var BAIDU_SECRET = "";   // 例：AbCdEfGhIjKlMnOpQrStUvWxYz012345
 ```powershell
 netsh winhttp show proxy
 ```
+
+如果返回 `429 Too Many Requests`，是 Google 对该**出口 IP** 的临时限流（不是脚本问题）：
+换个节点 / 等几分钟再试即可；同一时刻用 `curl` 请求往往仍返回 200，
+说明是请求特征被区分对待，详见 [TECHNICAL.md](TECHNICAL.md#1-google真正的坑是-winhttp-代理)。
 
 ---
 
