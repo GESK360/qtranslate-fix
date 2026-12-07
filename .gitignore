@@ -1,0 +1,15 @@
+# QTranslate 备份目录
+Services_backup_*/
+
+# 本地调试
+*.log
+*.tmp
+_*.ps1
+_*.js
+_*.png
+_*.cs
+
+# 系统
+Thumbs.db
+desktop.ini
+.DS_Store
